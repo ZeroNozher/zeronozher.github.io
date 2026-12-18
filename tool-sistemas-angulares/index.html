@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sistemas angulares</title>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="module" src="app.js"></script>
+</head>
+
+<body>
+
+  <header class="cab">
+    <h1>Sistemas angulares <span>cuatro formas de medir la misma vuelta</span></h1>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <p>
+        Un ángulo mide cuánto se gira. Lo que cambia entre sistemas no es el giro,
+        sino en cuántas partes se divide la vuelta completa: 360, 400, 24 o 2π.
+      </p>
+      <p class="uso">
+        <span><i class="pt a"></i><b>A</b> gira todo el ángulo.</span>
+        <span><i class="pt b"></i><b>B</b> lo abre o lo cierra.</span>
+        <span>Los puntos saltan de a pasos fijos para que los valores sean limpios.</span>
+      </p>
+    </section>
+
+    <div id="circulos" class="rejilla"></div>
+
+    <details class="sec" open>
+      <summary><h2>Qué mide cada sistema</h2></summary>
+
+      <dl>
+        <dt>Sexagesimal (°)</dt>
+        <dd>
+          Divide la vuelta en 360 partes iguales; cada parte es 1 grado.
+          Se llama sexagesimal porque cada grado se subdivide en base 60:
+          60 minutos de arco y 60 segundos de arco. Es el más usado en la escuela,
+          la geometría y la vida cotidiana.
+        </dd>
+
+        <dt>Centesimal (g)</dt>
+        <dd>
+          Divide la vuelta en 400 partes, de modo que el ángulo recto vale justo 100g.
+          Se subdivide en base 10, como el resto del sistema decimal, y por eso se usa
+          en topografía e ingeniería.
+        </dd>
+
+        <dt>Horario (h)</dt>
+        <dd>
+          Divide la vuelta en 24 horas, como un reloj de 24 h: un cuarto de vuelta son 6 h
+          y 1 h equivale a 15°. Se escribe hh:mm:ss, donde los minutos y segundos son
+          de tiempo. Se usa, por ejemplo, en astronomía.
+        </dd>
+
+        <dt>Radianes (rad)</dt>
+        <dd>
+          Mide el ángulo por la longitud del arco: 1 rad es el ángulo cuyo arco
+          mide lo mismo que el radio. La vuelta completa mide 2π rad (≈ 6.283).
+          Aquí se muestra en múltiplos de π: media vuelta es 1π y un cuarto es 0.5π (π/2).
+        </dd>
+      </dl>
+    </details>
+
+    <details class="sec" open>
+      <summary><h2>Cómo convertir entre sistemas</h2></summary>
+
+      <p>
+        Busca el sistema de origen en la fila y el de destino en la columna;
+        multiplica el valor por el número que aparece en el cruce.
+      </p>
+
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>De / A</th>
+              <th>Sexagesimal (°)</th>
+              <th>Centesimal (g)</th>
+              <th>Horario (h)</th>
+              <th>Radianes (rad)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>Sexagesimal (°)</th><td>1</td><td>10/9</td><td>1/15</td><td>(1/180)·π</td></tr>
+            <tr><th>Centesimal (g)</th><td>9/10</td><td>1</td><td>3/50</td><td>(1/200)·π</td></tr>
+            <tr><th>Horario (h)</th><td>15</td><td>50/3</td><td>1</td><td>(1/12)·π</td></tr>
+            <tr><th>Radianes (rad)</th><td>180/π</td><td>200/π</td><td>12/π</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="ejemplo">
+        <b>Ejemplo 1.</b> De grados a centesimales: 90° × 10/9 = 100g.<br>
+        <b>Ejemplo 2.</b> De horas a radianes: 6 h × π/12 = π/2 rad.
+      </p>
+    </details>
+
+    <details class="sec" open>
+      <summary><h2>Ángulos de referencia</h2></summary>
+
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Fracción de vuelta</th>
+              <th>°</th>
+              <th>g</th>
+              <th>h</th>
+              <th>rad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>1/12</th><td>30°</td><td>33.3g</td><td>2 h</td><td>π/6</td></tr>
+            <tr><th>1/8</th><td>45°</td><td>50g</td><td>3 h</td><td>π/4</td></tr>
+            <tr><th>1/4 (recto)</th><td>90°</td><td>100g</td><td>6 h</td><td>π/2</td></tr>
+            <tr><th>1/2 (llano)</th><td>180°</td><td>200g</td><td>12 h</td><td>π</td></tr>
+            <tr><th>3/4</th><td>270°</td><td>300g</td><td>18 h</td><td>3π/2</td></tr>
+            <tr><th>1 (completo)</th><td>360°</td><td>400g</td><td>24 h</td><td>2π</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Una buena forma de recordarlo es pensar en fracciones de vuelta.
+        Un cuarto de vuelta es 90°, 100g, 6 h y π/2: es el mismo giro con cuatro nombres.
+        Por eso, en cada círculo de arriba, el porcentaje de la vuelta coincide
+        cuando el ángulo es el mismo.
+      </p>
+    </details>
+
+  </main>
+
+  <footer class="pie">
+    <p>
+      Ícono creado por
+      <a href="https://www.flaticon.es/autores/magnific" target="_blank" rel="noopener">Magnific</a>
+      -
+      <a href="https://www.flaticon.es/" target="_blank" rel="noopener">Flaticon</a>.
+    </p>
+  </footer>
+
+</body>
+
+</html>

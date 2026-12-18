@@ -1,0 +1,433 @@
+/*==========================================
+    Paleta (misma familia que TP Gestión de memoria)
+==========================================*/
+
+:root {
+  --bg: #f6f7f8;
+  --sf: #fff;
+  --fg: #1c2430;
+  --mut: #5d6877;
+  --line: #d9dee4;
+  --acc: #2d5b7a;
+  --soft: #e8eef3;
+
+  /* A (rojo), B (verde azulado) y ángulo (violeta) */
+  --rdf: #fcebeb; --rds: #A32D2D; --rdt: #791F1F;
+  --pvf: #ece9fb; --pvs: #534AB7; --pvt: #3c3489;
+  --tlf: #dff3ea; --tls: #0F6E56; --tlt: #085041;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181d; --sf: #1b2128; --fg: #e4e8ec; --mut: #9aa5b1;
+    --line: #2e3742; --acc: #8db8d6; --soft: #243040;
+    --rdf: #501313; --rds: #F09595; --rdt: #F7C1C1;
+    --pvf: #2b2757; --pvs: #AFA9EC; --pvt: #CECBF6;
+    --tlf: #0b3a30; --tls: #5DCAA5; --tlt: #9FE1CB;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14181d; --sf: #1b2128; --fg: #e4e8ec; --mut: #9aa5b1;
+  --line: #2e3742; --acc: #8db8d6; --soft: #243040;
+  --rdf: #501313; --rds: #F09595; --rdt: #F7C1C1;
+  --pvf: #2b2757; --pvs: #AFA9EC; --pvt: #CECBF6;
+  --tlf: #0b3a30; --tls: #5DCAA5; --tlt: #9FE1CB;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/*==========================================
+    Estructura
+==========================================*/
+
+.cab {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px 16px 6px;
+}
+
+.cab h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.cab h1 span {
+  display: block;
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--mut);
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 8px 16px 48px;
+}
+
+.intro p {
+  max-width: 68ch;
+  margin: 0 0 8px;
+}
+
+.uso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: .88rem;
+  color: var(--mut);
+}
+
+.pt {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.pt.a { background: var(--rds); }
+.pt.b { background: var(--tls); }
+
+/*==========================================
+    Tarjetas de círculos
+==========================================*/
+
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.tarjeta {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  grid-template-areas:
+    "cab  cab"
+    "dial info";
+  gap: 4px 12px;
+  align-items: center;
+  padding: 10px 12px 12px;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tarjeta-cab {
+  grid-area: cab;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.tarjeta-cab h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.unidad {
+  font-size: .82rem;
+  color: var(--mut);
+}
+
+.info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.info p {
+  margin: 0;
+}
+
+.dif {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--pvt);
+}
+
+.pos {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px !important;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pos b {
+  font-weight: 600;
+}
+
+.frac,
+.ref {
+  margin-top: 6px !important;
+  font-size: .8rem;
+  color: var(--mut);
+}
+
+@media (min-width: 640px) {
+
+  .rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tarjeta {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "cab"
+      "dial"
+      "info";
+    justify-items: center;
+  }
+
+  .tarjeta-cab {
+    justify-self: start;
+  }
+
+  .dial {
+    max-width: 250px;
+  }
+
+  .info {
+    text-align: center;
+  }
+
+  .pos {
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+}
+
+/*==========================================
+    Círculo (SVG)
+==========================================*/
+
+.dial {
+  grid-area: dial;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+
+  /* El dedo arrastra los puntos sin desplazar la página */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.anillo {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.guia {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.marca {
+  fill: var(--mut);
+  font: 600 14px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.sector {
+  fill: var(--pvf);
+  stroke: none;
+  opacity: .9;
+}
+
+.arco {
+  fill: none;
+  stroke: var(--pvs);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.radio {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.radio-a { stroke: var(--rds); }
+.radio-b { stroke: var(--tls); }
+
+.mango {
+  cursor: grab;
+}
+
+.dial.arrastrando .mango.activo {
+  cursor: grabbing;
+}
+
+.halo {
+  opacity: .16;
+}
+
+.mango.activo .halo {
+  opacity: .34;
+}
+
+.mango-a .halo,
+.mango-a .punto { fill: var(--rds); }
+
+.mango-b .halo,
+.mango-b .punto { fill: var(--tls); }
+
+.punto {
+  stroke: var(--sf);
+  stroke-width: 2.5;
+}
+
+.letra {
+  fill: var(--bg);
+  font: 700 12px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo {
+    transition: opacity .12s;
+  }
+}
+
+/*==========================================
+    Secciones explicativas
+==========================================*/
+
+.sec {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.sec:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+summary h2 {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+summary h2::before {
+  content: "▸";
+  width: 1em;
+  color: var(--mut);
+}
+
+details[open] > summary h2::before {
+  content: "▾";
+}
+
+.sec > :not(summary) {
+  max-width: 68ch;
+}
+
+.sec > .tabla {
+  max-width: 100%;
+}
+
+.sec p {
+  margin: 10px 0 0;
+}
+
+dl {
+  margin: 4px 0 0;
+}
+
+dt {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+dd {
+  margin: 2px 0 0;
+  color: var(--fg);
+}
+
+.tabla {
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+
+th,
+td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+thead th {
+  background: var(--soft);
+  text-align: center;
+}
+
+tbody th {
+  background: var(--soft);
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ejemplo {
+  padding: 10px 12px;
+  background: var(--soft);
+  border-radius: 8px;
+  font-size: .92rem;
+}
