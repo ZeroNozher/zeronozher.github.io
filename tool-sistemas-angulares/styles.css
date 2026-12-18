@@ -431,3 +431,23 @@ td {
   border-radius: 8px;
   font-size: .92rem;
 }
+
+/*==========================================
+    Pie de página (créditos)
+==========================================*/
+
+.pie {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  font-size: .8rem;
+  color: var(--mut);
+}
+
+.pie p {
+  margin: 0;
+}
+
+.pie a {
+  color: var(--acc);
+}
