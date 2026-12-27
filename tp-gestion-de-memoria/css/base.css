@@ -1,0 +1,54 @@
+/* Estilos generales: variables de color, diseño de la página y enunciados */
+:root{--bg:#f6f7f8;--sf:#fff;--fg:#1c2430;--mut:#5d6877;--line:#d9dee4;--acc:#2d5b7a;--soft:#e8eef3;--warn:#8a5a12;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--sf:#1b2128;--fg:#e4e8ec;--mut:#9aa5b1;--line:#2e3742;--acc:#8db8d6;--soft:#243040;--warn:#e0b469;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181d;--sf:#1b2128;--fg:#e4e8ec;--mut:#9aa5b1;--line:#2e3742;--acc:#8db8d6;--soft:#243040;--warn:#e0b469;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-y:scroll;scrollbar-gutter:stable}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.bar h1{font-size:1rem;margin:0;font-weight:600;display:flex;align-items:center;gap:8px}
+.bar h1 span{color:var(--mut);font-weight:400}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.seg button{padding:6px 14px;font-size:.9rem;color:var(--mut)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:24px 20px 56px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{padding:8px 12px;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap;min-width:40px}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--acc);font-weight:600}
+.tabs button.x{color:var(--warn)}
+.tabs button.x[aria-selected=true]{border-bottom-color:var(--warn)}
+.tools{display:flex;gap:8px;margin-bottom:12px}
+.tools button{border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-size:.9rem;color:var(--acc)}
+details.ex{max-width:68ch;border-top:1px solid var(--line);padding:14px 0}
+details.ex:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+summary h2{margin:0}
+summary h2::before{content:"▸";color:var(--mut);width:1em}
+details[open] summary h2::before{content:"▾"}
+details article{margin-top:12px}
+article{max-width:68ch;font-family:Georgia,"Times New Roman",serif;line-height:1.7}
+article+article{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+h2{font:600 1.2rem system-ui,sans-serif;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.chip{font:.8rem system-ui,sans-serif;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 6px}
+article p{margin:0 0 10px}article ol{margin:0 0 10px;padding-left:1.6em}article li{margin-bottom:4px}
+table{border-collapse:collapse;margin:8px 0 14px;font:.9rem system-ui,sans-serif;max-width:100%;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:left}th{background:var(--soft)}
+.pn{display:flex;justify-content:space-between;margin-top:28px;max-width:68ch}
+.pn button{border:1px solid var(--line);border-radius:6px;padding:6px 14px;color:var(--acc)}
+.pn button:disabled{opacity:.35;cursor:default}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);margin:0}
+.exbar{display:flex;align-items:center;gap:10px;margin:0 0 20px}
+.exlb{color:var(--mut);font-size:.9rem;flex:none}
+.pill{position:relative;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;min-width:0}
+.pill button{padding:4px 0;min-width:34px;border-radius:7px;color:var(--mut);font-size:.9rem}
+.pill button[aria-selected=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc);color:var(--fg);font-weight:600}
+.pill button.x{color:var(--warn)}
+.pill button.x[aria-selected=true]{box-shadow:inset 0 0 0 1px var(--warn)}
+.tools button:disabled{opacity:.4;cursor:default}

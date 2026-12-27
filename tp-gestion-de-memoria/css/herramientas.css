@@ -1,0 +1,58 @@
+/* Estilos de las herramientas interactivas */
+.t3{--rdf:#fcebeb;--rds:#A32D2D;--rdt:#791F1F;--pvf:#ece9fb;--pvs:#534AB7;--pvt:#3c3489;--tlf:#dff3ea;--tls:#0F6E56;--tlt:#085041;margin:0 0 36px;padding-top:24px;border-top:1px solid var(--line);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.t3:first-of-type{border:0;padding-top:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t3{--rdf:#501313;--rds:#F09595;--rdt:#F7C1C1;--pvf:#2b2757;--pvs:#AFA9EC;--pvt:#CECBF6;--tlf:#0b3a30;--tls:#5DCAA5;--tlt:#9FE1CB}}
+:root[data-theme="dark"] .t3{--rdf:#501313;--rds:#F09595;--rdt:#F7C1C1;--pvf:#2b2757;--pvs:#AFA9EC;--pvt:#CECBF6;--tlf:#0b3a30;--tls:#5DCAA5;--tlt:#9FE1CB}
+.sp{fill:var(--pvf);stroke:var(--pvs);stroke-width:.5}
+.st{fill:var(--tlf);stroke:var(--tls);stroke-width:.5}
+.sx{font:14px system-ui,sans-serif;fill:var(--fg)}
+.sh{font:500 14px system-ui,sans-serif;fill:var(--fg)}
+.ss{font:12px system-ui,sans-serif;fill:var(--mut)}
+.shp{font:500 14px system-ui,sans-serif;fill:var(--pvt)}
+.sht{font:500 14px system-ui,sans-serif;fill:var(--tlt)}
+.t3p{background:var(--pvf);color:var(--pvt)}
+.t3o{background:var(--tlf);color:var(--tlt)}
+.tb{fill:var(--sf);stroke:var(--line);stroke-width:1}
+.tbs{fill:var(--pvf);stroke:var(--pvs);stroke-width:1.5}
+.tbh{fill:var(--soft);stroke:var(--line)}
+.ff{fill:var(--soft);stroke:var(--line);stroke-width:.5}
+.fo{fill:var(--pvf);stroke:var(--pvs);stroke-width:.5}
+.fs{fill:var(--pvs);stroke:var(--fg);stroke-width:1.5}
+.fts{font:500 12px system-ui,sans-serif;fill:var(--bg)}
+.ssp{font:500 12px system-ui,sans-serif;fill:var(--pvt)}
+.so{font:500 12px system-ui,sans-serif;fill:var(--warn)}
+.sfa{stroke:var(--mut);opacity:.35;stroke-width:1;fill:none}
+.ssel{stroke:var(--pvs);stroke-width:2.5;fill:none}
+.mo{fill:none;stroke:var(--fg);stroke-width:1.5}
+.t3sc{overflow-x:auto}
+.t3sc svg{min-width:560px;max-width:680px;display:block}
+.sbp{font:500 14px ui-monospace,Menlo,Consolas,monospace;fill:var(--pvt)}
+.sbt{font:500 14px ui-monospace,Menlo,Consolas,monospace;fill:var(--tlt)}
+.tbo{fill:none;stroke:var(--pvs);stroke-width:2.5;pointer-events:none;filter:drop-shadow(0 0 3px var(--pvs))}
+.fso{fill:none;stroke:var(--fg);stroke-width:2;pointer-events:none}
+.fr{fill:var(--rdf);stroke:var(--rds);stroke-width:.5}
+.srt{font:500 12px system-ui,sans-serif;fill:var(--rdt)}
+.lim{stroke:var(--rds);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.t3btn{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font:inherit;font-size:.85rem;color:var(--acc);background:var(--sf);cursor:pointer}
+.t3{margin:0;padding:0;border:0}
+.t3>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.sgrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.sglb{font-size:.85rem;color:var(--mut);margin:0 0 4px}
+.sgch{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;padding:6px 10px;border-radius:8px;display:inline-block}
+.sgt{display:table;width:100%;margin:0 0 12px;border-collapse:collapse;font-size:.85rem}
+.sgt th,.sgt td{border:0;border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+.sgt th{background:none;color:var(--mut);font-weight:400}
+.sgsel td{background:var(--pvf);color:var(--pvt);font-weight:500}
+.sgst{background:var(--soft);border-radius:8px;padding:12px 14px;line-height:1.8;font-size:.9rem}
+.sgg{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+@media (max-width:700px){.sgg{grid-template-columns:1fr}}
+.sgon{background:var(--pvf)!important;color:var(--pvt)!important;border-color:var(--pvs)!important}
+.sgt tbody tr{cursor:pointer}
+.sgt tbody tr:not(.sgsel):hover td{background:var(--soft)}
+.sgt tbody tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+#sgmp{max-width:300px;width:100%;display:block}
+#sgmp:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sf2{font:12px system-ui,sans-serif;fill:var(--fg)}
+.sfb{font:500 12px system-ui,sans-serif;fill:var(--fg)}
+.grip{fill:var(--sf);stroke:var(--mut);stroke-width:1}
+[data-h]:focus-visible,[data-ln]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
