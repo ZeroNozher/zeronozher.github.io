@@ -1,0 +1,12 @@
+const G=[0,1,3,2],L=['00','01','11','10'],$=i=>document.getElementById(i);
+const ST={3:Array.from({length:8},(_,m)=>+(m%2===0)),4:Array.from({length:16},(_,m)=>+[0,2,8,10].includes(m))};
+let n=4,F=ST[4],dos=true,ver=true,libre=false,ang=45,hit=[];
+const RG=()=>n===4?G:[0,1];
+const dpr=window.devicePixelRatio||1,cv=$('to');cv.width=230*dpr;cv.height=175*dpr;
+const bits=m=>m.toString(2).padStart(n,'0');
+const unos=m=>m.toString(2).split('1').length-1;
+const lit=(b,i,neg)=>(b===neg?'<span class="n">':'<span>')+'ABCD'[i]+'</span>';
+const mt=m=>[...bits(m)].map((b,i)=>lit(b,i,'0')).join(' · ');
+const Mt=m=>'('+[...bits(m)].map((b,i)=>lit(b,i,'1')).join(' + ')+')';
+const PUERTAS={AND:m=>+(m===F.length-1),OR:m=>+(m>0),XOR:m=>unos(m)%2,NAND:m=>+(m!==F.length-1),NOR:m=>+(m===0),XNOR:m=>1-unos(m)%2,'1':()=>1,'0':()=>0};
+const COL=['#2563eb','#d97706','#9333ea','#e11d48','#0891b2','#64748b','#c026d3','#65a30d'];

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador de Karnaugh</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/distribucion.css">
+</head>
+<body>
+<main>
+<h1>Simulador de Karnaugh</h1>
+<div class="w">
+<section class="c"><h2>Tabla de verdad</h2><table id="tv"></table></section>
+<section class="c x" aria-live="polite"><div class="d" id="tr"><div><h3>Minitérminos<br>FDN: S =</h3><div id="mi"></div></div><div><h3>&nbsp;</h3><div id="ar"></div></div><div><h3>Maxitérminos<br>FCN: S =</h3><div id="ma"></div></div></div></section>
+<section class="c k"><h2>Mapa de Karnaugh</h2><div class="m"><table id="km"></table><table id="km0" aria-label="Mapa de los ceros"></table></div><div class="m" id="ex"><div class="z" id="z1"></div><div class="z" id="z0"></div></div></section>
+<section class="c tt"><canvas id="to" role="img" aria-label="Toroide del mapa de Karnaugh"></canvas>
+<div class="s"><div id="sy"><label for="y">Girar</label><input type="range" id="y" min="0" max="270" value="45"></div><div id="sw"><label for="w">Rotar</label><input type="range" id="w" min="0" max="180" value="0"></div></div>
+<h2 style="margin-top:8px">Escenarios</h2><div class="puertas" id="es"></div><div id="op"></div></section>
+</div>
+</main>
+<script src="js/datos.js"></script>
+<script src="js/logica.js"></script>
+<script src="js/vistas.js"></script>
+<script src="js/toroide.js"></script>
+<script src="js/eventos.js"></script>
+</body>
+</html>
